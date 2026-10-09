@@ -1,0 +1,42 @@
+name: 24/7 Automated Govt Job Alert Pipeline
+
+on:
+  schedule:
+    # Runs automatically every 4 hours every single day (Zero PC required)
+    - cron: '0 */4 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub web anytime
+
+jobs:
+  run-job-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python Environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install Project Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Execute Automated Govt Job Scraper & Telegram Bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python cloud_runner.py
+
+      - name: Commit & Save History to Avoid Duplicate Alerts
+        run: |
+          git config --global user.name "GovtJobBotCloud"
+          git config --global user.email "bot@github-actions.internal"
+          git add sent_jobs_history.json || true
+          git diff --staged --quiet || (git commit -m "chore: update notified jobs history [skip ci]" && git push)
