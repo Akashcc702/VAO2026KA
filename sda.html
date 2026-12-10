@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="kn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KEA SDA 2027 ಪರೀಕ್ಷಾ ತಯಾರಿ</title><meta name="theme-color" content="#0A0E1A">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEA SDA 2027 Exam Prep</title><meta name="theme-color" content="#0A0E1A">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -14,7 +14,7 @@ header h1{font-size:1rem;color:var(--gold)}header p{font-size:.72rem;color:var(-
 #tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--bd)}
 #tabs button,.btn{background:var(--c2);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;font-size:.8rem;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap}
 #tabs button.on,.btn.gold{background:var(--gold);color:#000;border-color:var(--gold)}
-.btn:hover{border-color:var(--gold)}.btn.red{background:var(--red);border-color:var(--red)}
+.btn:hover{border-color:var(--gold)}.btn.red{background:var(--red);border-color:var(--red)}.btn:disabled{opacity:.4;cursor:default}
 main{padding:16px;max-width:900px;margin:auto}.page{display:none}.page.on{display:block}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}.card h3{font-size:.9rem;color:var(--gold);margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.row{display:flex;gap:8px;flex-wrap:wrap}
@@ -28,38 +28,43 @@ main{padding:16px;max-width:900px;margin:auto}.page{display:none}.page.on{displa
 .line{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:.85rem;border-bottom:1px solid var(--bd)}
 table{width:100%;border-collapse:collapse;font-size:.82rem}td,th{border:1px solid var(--bd);padding:7px 9px;text-align:left}th{color:var(--gold)}
 ul{padding-left:18px;font-size:.85rem;line-height:1.8}
-textarea{width:100%;min-height:140px;background:var(--c2);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:10px;font-family:monospace;font-size:.8rem}
+textarea{width:100%;min-height:120px;background:var(--c2);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:10px;font-family:monospace;font-size:.8rem}
+input[type=text],input[type=search]{background:var(--c2);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.85rem;width:100%}
 .toast{position:fixed;bottom:16px;right:16px;background:var(--card);border:1px solid var(--blue);border-radius:10px;padding:10px 16px;font-size:.85rem;z-index:9}.mut{color:var(--mut);font-size:.8rem}
+.chip{display:inline-block;border:1px solid var(--bd);background:var(--c2);border-radius:20px;padding:5px 12px;font-size:.78rem;cursor:pointer;margin:0 6px 6px 0;color:var(--fg)}.chip.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}.pb{background:var(--c2);border:2px solid var(--bd);border-radius:8px;padding:7px 0;text-align:center;font-size:.78rem;cursor:pointer;color:var(--fg)}
+.pb.a{background:rgba(0,200,83,.25);border-color:var(--green)}.pb.f{background:rgba(255,165,0,.3);border-color:orange}.pb.c{outline:2px solid var(--gold)}.pb.r{background:rgba(0,200,83,.3);border-color:var(--green)}.pb.w{background:rgba(255,61,61,.3);border-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 240px;gap:14px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+@media print{header,#tabs,.noprint{display:none!important}body{background:#fff;color:#000}.card{border-color:#999;background:#fff}.card h3{color:#000}}
 </style></head><body>
-<header><a class="hub" href="index.html">🏠 Hub</a><div><h1>🏆 KEA SDA 2027 ಪರೀಕ್ಷಾ ತಯಾರಿ</h1><p>Second Division Assistant • PUC level • 16 Jan 2027</p></div><div class="cd"><b id="days">–</b><small>DAYS LEFT</small></div><div class="timer" id="timer"></div></header>
+<header><a class="hub" href="index.html">&#127968; Hub</a><div><h1>&#127942; KEA SDA 2027 Exam Prep</h1><p>Second Division Assistant | PUC level | 16 Jan 2027</p></div><div class="cd"><b id="days">-</b><small>DAYS LEFT</small></div><div class="timer" id="timer"></div></header>
 <div id="tabs"></div>
-<main>
-<div class="page on" id="p-home"></div>
+<main id="pages">
 <div class="page" id="p-quiz"><div id="qz"></div></div>
-<div class="page" id="p-vault"></div>
-<div class="page" id="p-stats"></div>
 <div class="page" id="p-syllabus">
-<div class="card"><h3>📋 Exam Pattern (SDA – 2nd PUC standard)</h3>
+<div class="card"><h3>Exam Pattern (SDA - 2nd PUC standard)</h3>
 <table><tr><th>Paper</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
-<tr><td>Paper 1 – General Knowledge</td><td>100</td><td>100</td><td>2 hr</td></tr>
-<tr><td>Paper 2 – Kannada + English + Computer</td><td>100</td><td>100</td><td>2 hr</td></tr>
+<tr><td>Paper 1 - General Knowledge</td><td>100</td><td>100</td><td>2 hr</td></tr>
+<tr><td>Paper 2 - Kannada + English + Computer</td><td>100</td><td>100</td><td>2 hr</td></tr>
 <tr><td>Compulsory Kannada Test (non-exempt only, qualifying)</td><td>100</td><td>150</td><td>90 min</td></tr></table>
-<ul><li>OMR based, objective MCQ. Correct +1, wrong −0.25, skip 0.</li><li>Qualifying: 35% aggregate (70/200) in Paper 1 + 2; Kannada test minimum 50/150.</li><li>Exempt from Kannada test: studied Kannada as 1st/2nd language up to SSLC or Kannada medium.</li><li>Exam dates reported: 16–17 Jan 2027 for SDA. Always confirm on the official KEA notification / admit card.</li></ul></div>
-<div class="card"><h3>📄 Paper 1 – GK topics</h3><ul><li>Karnataka: history, polity &amp; administration, geography, economy</li><li>India: history, Constitution, geography, economy</li><li>Current affairs (national, international, Karnataka), schemes, awards</li><li>General science, environment, mental ability (series, analogy, coding, directions, blood relations, arithmetic)</li></ul></div>
-<div class="card"><h3>📝 Paper 2 topics</h3><ul><li><b>Kannada:</b> ಸಮಾನಾರ್ಥಕ, ವಿರುದ್ಧಾರ್ಥಕ, ವ್ಯಾಕರಣ, ಸಮಾಸ, ಸಂಧಿ, ಗಾದೆ, ನುಡಿಗಟ್ಟು, ವಾಕ್ಯ ತಿದ್ದುಪಡಿ, ಕಾಗುಣಿತ, ಗದ್ಯಭಾಗ</li><li><b>English:</b> vocabulary, comprehension, idioms, error spotting, sentence improvement, para-jumbles, voice, speech, tenses, articles, prepositions, spelling</li><li><b>Computer:</b> MS Word/Excel/PowerPoint, OS, hardware/software, memory, networks, internet &amp; e-mail, cyber security, e-governance</li></ul></div></div>
-<div class="page" id="p-import"><div class="card"><h3>📥 Import questions (JSON array)</h3>
-<p class="mut" style="margin-bottom:8px">Format: [{"question":"..","optionA":"..","optionB":"..","optionC":"..","optionD":"..","correct":"A","explanation":"..","topic":"polity"}] — topics: karnataka, polity, geography, economy, history, science, environment, mental, current, kannada, english, computer</p>
+<ul><li>OMR based, objective MCQ. Correct +1, wrong -0.25, skip 0.</li><li>Qualifying: 35% aggregate (70/200) in Paper 1 + 2; Kannada test minimum 50/150.</li><li>Exempt from Kannada test: studied Kannada as 1st/2nd language up to SSLC or Kannada medium.</li><li>Exam dates reported: 16-17 Jan 2027 for SDA. Always confirm on the official KEA notification / admit card.</li></ul></div>
+<div class="card"><h3>Paper 1 - GK topics</h3><ul><li>Karnataka: history, polity &amp; administration, geography, economy</li><li>India: history, Constitution, geography, economy</li><li>Current affairs (national, international, Karnataka), schemes, awards</li><li>General science, environment, mental ability (series, analogy, coding, directions, blood relations, arithmetic)</li></ul></div>
+<div class="card"><h3>Paper 2 topics</h3><ul><li><b>Kannada:</b> synonyms, antonyms, grammar, samasa, sandhi, proverbs, idioms, sentence correction, spelling, passage</li><li><b>English:</b> vocabulary, comprehension, idioms, error spotting, sentence improvement, para-jumbles, voice, speech, tenses, articles, prepositions, spelling</li><li><b>Computer:</b> MS Word/Excel/PowerPoint, OS, hardware/software, memory, networks, internet &amp; e-mail, cyber security, e-governance</li></ul></div></div>
+<div class="page" id="p-import"><div class="card"><h3>Import questions (JSON array)</h3>
+<p class="mut" style="margin-bottom:8px">Format: [{"question":"..","optionA":"..","optionB":"..","optionC":"..","optionD":"..","correct":"A","explanation":"..","topic":"polity","year":2024}] - <b>year</b> is optional: add it for previous-year questions (PYQ tab). Topics: karnataka, polity, geography, economy, history, science, environment, mental, current, kannada, english, computer</p>
 <textarea id="imp"></textarea><div class="row" style="margin-top:10px"><button class="btn gold" onclick="doImport()">Import</button></div></div></div>
 </main>
-<script>window.SDA_BATCHES=window.SDA_BATCHES||[];</script>
-<script src="sda_batches/sda_b1.js"></script>
+<script src="sda_manifest.js"></script>
 <script>
+window.SDA_BATCHES=window.SDA_BATCHES||[];
+const SDA=window.SDA={pages:[],hooks:{}};
+SDA.addPage=(id,label,order,render)=>SDA.pages.push({id,label,order,render});
 const EXAM=new Date('2027-01-16T10:30:00+05:30');
 const TOPICS=[
-{k:'karnataka',l:'ಕರ್ನಾಟಕ ಇತಿಹಾಸ-ಸಂಸ್ಕೃತಿ',c:'#CE93D8',p:1},{k:'polity',l:'ಸಂವಿಧಾನ & ರಾಜ್ಯಶಾಸ್ತ್ರ',c:'#4FC3F7',p:1},
-{k:'geography',l:'ಭೂಗೋಳ',c:'#81C784',p:1},{k:'economy',l:'ಅರ್ಥಶಾಸ್ತ್ರ',c:'#FFD700',p:1},{k:'history',l:'ಭಾರತ ಇತಿಹಾಸ',c:'#FF8A65',p:1},
-{k:'science',l:'ಸಾಮಾನ್ಯ ವಿಜ್ಞಾನ',c:'#4DD0E1',p:1},{k:'environment',l:'ಪರಿಸರ',c:'#A5D6A7',p:1},{k:'mental',l:'ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ',c:'#FFB74D',p:1},
-{k:'current',l:'Current Affairs',c:'#90CAF9',p:1},{k:'kannada',l:'ಸಾಮಾನ್ಯ ಕನ್ನಡ',c:'#F48FB1',p:2},
+{k:'karnataka',l:'Karnataka History & Culture',c:'#CE93D8',p:1},{k:'polity',l:'Constitution & Polity',c:'#4FC3F7',p:1},
+{k:'geography',l:'Geography',c:'#81C784',p:1},{k:'economy',l:'Economy',c:'#FFD700',p:1},{k:'history',l:'Indian History',c:'#FF8A65',p:1},
+{k:'science',l:'General Science',c:'#4DD0E1',p:1},{k:'environment',l:'Environment',c:'#A5D6A7',p:1},{k:'mental',l:'Mental Ability',c:'#FFB74D',p:1},
+{k:'current',l:'Current Affairs',c:'#90CAF9',p:1},{k:'kannada',l:'General Kannada',c:'#F48FB1',p:2},
 {k:'english',l:'General English',c:'#B39DDB',p:2},{k:'computer',l:'Computer',c:'#80DEEA',p:2}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -70,58 +75,68 @@ const qid=q=>q.id||q.question;
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2500)}
 function allQs(){const out=[];(window.SDA_BATCHES||[]).forEach(b=>(b.questions||[]).forEach((q,i)=>out.push({...q,id:q.id||('B'+b.batch+'_'+(i+1)),batch:b.batch})));LS.get('sda_custom',[]).forEach(q=>out.push(q));return out}
 let Z={qs:[],i:0,c:0,w:0,s:0,done:false,fin:true,mode:'',batch:null,t:null,left:7200,elim:false};
-function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));$('p-'+p).classList.add('on');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='home')renderHome();if(p==='vault')renderVault();if(p==='stats')renderStats();window.scrollTo(0,0)}
+function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));$('p-'+p).classList.add('on');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));const P=SDA.pages.find(x=>x.id===p);if(P&&P.render)P.render();window.scrollTo(0,0)}
 function renderHome(){const all=allQs(),bs=[...new Set(all.filter(q=>q.batch!=null).map(q=>q.batch))];
-$('p-home').innerHTML=`<div class="card"><h3>🎯 Mock Papers (2 hr, −0.25 negative)</h3><div class="row"><button class="btn gold" onclick="startQuiz('paper1')">📄 Paper 1 – GK</button><button class="btn gold" onclick="startQuiz('paper2')">📝 Paper 2 – Kannada+English+Computer</button><button class="btn red" onclick="startQuiz('vault')">🔴 My weak areas</button></div><p class="mut" style="margin-top:8px">${all.length} questions loaded</p></div>
-<div class="card"><h3>⚡ Topic drills</h3><div class="row">${TOPICS.map(t=>`<button class="btn" onclick="startQuiz('${t.k}')">${t.l} (${all.filter(q=>q.topic===t.k).length})</button>`).join('')}</div></div>
-<div class="card"><h3>📦 Batches</h3><div class="grid">${bs.map(b=>{const n=all.filter(q=>q.batch===b).length,ti=(window.SDA_BATCHES.find(x=>x.batch===b)||{}).title||'';return `<button class="btn" onclick="startQuiz('batch',${b})">Batch ${b}<br><small>${esc(ti)} • ${n}Q</small></button>`}).join('')||'<span class="mut">No batches yet</span>'}</div></div>`}
+$('p-home').innerHTML=`<div class="card"><h3>&#127919; Quick mocks (2 hr, -0.25 negative)</h3><div class="row"><button class="btn gold" onclick="startQuiz('paper1')">Paper 1 - GK</button><button class="btn gold" onclick="startQuiz('paper2')">Paper 2 - Kannada+English+Computer</button><button class="btn red" onclick="startQuiz('vault')">My weak areas</button></div><p class="mut" style="margin-top:8px">${all.length} questions loaded. For the full OMR-style test use the Mock tab.</p></div>
+<div class="card"><h3>&#9889; Topic drills</h3><div class="row">${TOPICS.map(t=>`<button class="btn" onclick="startQuiz('${t.k}')">${t.l} (${all.filter(q=>q.topic===t.k).length})</button>`).join('')}</div></div>
+<div class="card"><h3>&#128230; Batches</h3><div class="grid">${bs.map(b=>{const n=all.filter(q=>q.batch===b).length,ti=(window.SDA_BATCHES.find(x=>x.batch===b)||{}).title||'';return `<button class="btn" onclick="startQuiz('batch',${b})">Batch ${b}<br><small>${esc(ti)} - ${n}Q</small></button>`}).join('')||'<span class="mut">No batches yet</span>'}</div></div>`}
 function startQuiz(mode,batch){const all=allQs();let qs;
 if(mode==='vault')qs=LS.get('sda_vault',[]).map(v=>v.q);
 else if(mode==='batch')qs=all.filter(q=>q.batch===batch);
 else if(mode==='paper1')qs=shuf(all.filter(q=>tp(q.topic)===1)).slice(0,100);
 else if(mode==='paper2')qs=shuf(all.filter(q=>tp(q.topic)===2)).slice(0,100);
 else qs=shuf(all.filter(q=>q.topic===mode)).slice(0,50);
-if(!qs.length){toast('ಈ ವಿಭಾಗಕ್ಕೆ ಇನ್ನೂ ಪ್ರಶ್ನೆಗಳಿಲ್ಲ');return}
+runQuiz(qs,mode,batch,mode==='paper1'||mode==='paper2')}
+function runQuiz(qs,mode,batch,timed){
+if(!qs.length){toast('No questions here yet');return}
 clearInterval(Z.t);Z={qs,i:0,c:0,w:0,s:0,done:false,fin:false,mode,batch:batch==null?null:batch,t:null,left:7200,elim:false};
-const tm=$('timer');if(mode==='paper1'||mode==='paper2'){tm.style.display='block';tick();Z.t=setInterval(tick,1000)}else tm.style.display='none';
+const tm=$('timer');if(timed){tm.style.display='block';tick();Z.t=setInterval(tick,1000)}else tm.style.display='none';
 go('quiz');renderQ()}
-function retry(){startQuiz(Z.mode,Z.batch)}
+function retry(){const std=['vault','batch','paper1','paper2'].includes(Z.mode)||TOPICS.some(t=>t.k===Z.mode);if(std)startQuiz(Z.mode,Z.batch);else runQuiz(Z.qs,Z.mode,null,false)}
 function tick(){if(Z.fin)return;const l=Z.left,h=Math.floor(l/3600),m=Math.floor(l%3600/60),s=l%60;$('timer').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');if(l<=0){finish();return}Z.left--}
 function renderQ(){if(Z.i>=Z.qs.length)return finish();
 const q=Z.qs[Z.i],t=TOPICS.find(x=>x.k===q.topic)||{l:q.topic||'General',c:'#FFD700'};Z.done=false;Z.elim=false;
-$('qz').innerHTML=`<div class="card"><div class="sc"><span>✓ <b>${Z.c}</b></span><span>✗ <b>${Z.w}</b></span><span>⏭ <b>${Z.s}</b></span><span>Net <b>${(Z.c-Z.w*.25).toFixed(2)}</b></span><span style="margin-left:auto">Q ${Z.i+1}/${Z.qs.length}</span></div>
-<span class="tag" style="color:${t.c}">${esc(t.l)}</span><div class="qt">${esc(q.question)}</div>
+$('qz').innerHTML=`<div class="card"><div class="sc"><span>&#10003; <b>${Z.c}</b></span><span>&#10007; <b>${Z.w}</b></span><span>Skip <b>${Z.s}</b></span><span>Net <b>${(Z.c-Z.w*.25).toFixed(2)}</b></span><span style="margin-left:auto">Q ${Z.i+1}/${Z.qs.length}</span></div>
+<span class="tag" style="color:${t.c}">${esc(t.l)}</span>${q.year?` <span class="tag" style="color:#FFD700">PYQ ${esc(q.year)}</span>`:''}<div class="qt">${esc(q.question)}</div>
 ${['A','B','C','D'].map(k=>`<div class="opt" id="o${k}" onclick="pick('${k}')"><b>${k}</b><span>${esc(q['option'+k])}</span></div>`).join('')}
-<div class="exp" id="exp">💡 ${esc(q.explanation||'')}</div>
-<div class="row" id="acts" style="margin-top:12px"><button class="btn" onclick="skip()">⏭ Skip (Space)</button><button class="btn" onclick="elim()">🎯 50-50 (E)</button><button class="btn" onclick="vaultAdd(Z.qs[Z.i]);toast('⭐ Vault')">⭐ Vault</button></div></div>`}
+<div class="exp" id="exp">&#128161; ${esc(q.explanation||'')}</div>
+<div class="row" id="acts" style="margin-top:12px"><button class="btn" onclick="skip()">Skip (Space)</button><button class="btn" onclick="elim()">50-50 (E)</button><button class="btn" onclick="vaultAdd(Z.qs[Z.i]);toast('Added to vault')">&#11088; Vault</button></div></div>`}
 function pick(k){if(Z.done||Z.fin)return;Z.done=true;const q=Z.qs[Z.i],ok=k===q.correct;
 if(ok){Z.c++;vaultOk(q)}else{Z.w++;vaultAdd(q)}
 stat(q.topic,ok);$('o'+k).classList.add(ok?'ok':'no');$('o'+q.correct).classList.add('ok');
 ['A','B','C','D'].forEach(x=>$('o'+x).style.pointerEvents='none');$('exp').classList.add('on');
-$('acts').innerHTML='<button class="btn gold" onclick="next()">Next →</button>'}
+$('acts').innerHTML='<button class="btn gold" onclick="next()">Next &rarr;</button>';
+if(!ok&&SDA.hooks.wrong)SDA.hooks.wrong(q)}
 function next(){Z.i++;renderQ()}
 function skip(){if(Z.done||Z.fin)return;Z.s++;Z.i++;renderQ()}
 function elim(){if(Z.done||Z.elim||Z.fin)return;Z.elim=true;const q=Z.qs[Z.i];shuf(['A','B','C','D'].filter(k=>k!==q.correct)).slice(0,2).forEach(k=>$('o'+k).classList.add('x'))}
+function saveSession(o){const ss=LS.get('sda_sessions',[]);ss.unshift({d:new Date().toISOString(),...o});LS.set('sda_sessions',ss.slice(0,60))}
 function finish(){if(Z.fin)return;Z.fin=true;clearInterval(Z.t);$('timer').style.display='none';
 const net=Z.c-Z.w*.25,att=Z.c+Z.w,acc=att?Math.round(Z.c/att*100):0;
-const ss=LS.get('sda_sessions',[]);ss.unshift({d:new Date().toISOString(),m:Z.mode,c:Z.c,w:Z.w,s:Z.s,net:net,acc:acc,n:Z.qs.length});LS.set('sda_sessions',ss.slice(0,40));
-$('qz').innerHTML=`<div class="card" style="text-align:center"><div style="font-size:3rem;font-weight:800;color:var(--gold)">${net.toFixed(2)}</div><p class="mut">Net score / ${Z.qs.length} • Accuracy ${acc}%</p><p style="margin:12px 0">✓ ${Z.c} &nbsp; ✗ ${Z.w} &nbsp; ⏭ ${Z.s}</p><div class="row" style="justify-content:center"><button class="btn gold" onclick="retry()">▶ Retry</button><button class="btn red" onclick="startQuiz('vault')">🔴 Mistakes</button><button class="btn" onclick="go('home')">🏠 Home</button></div></div>`}
+saveSession({m:Z.mode,c:Z.c,w:Z.w,s:Z.s,net:net,acc:acc,n:Z.qs.length});
+$('qz').innerHTML=`<div class="card" style="text-align:center"><div style="font-size:3rem;font-weight:800;color:var(--gold)">${net.toFixed(2)}</div><p class="mut">Net score / ${Z.qs.length} - Accuracy ${acc}%</p><p style="margin:12px 0">Correct ${Z.c} &nbsp; Wrong ${Z.w} &nbsp; Skipped ${Z.s}</p><div class="row" style="justify-content:center"><button class="btn gold" onclick="retry()">Retry</button><button class="btn red" onclick="startQuiz('vault')">Drill mistakes</button><button class="btn" onclick="go('home')">Home</button></div></div>`}
 function stat(t,ok){const st=LS.get('sda_stats',{});st[t]=st[t]||{c:0,t:0};st[t].t++;if(ok)st[t].c++;LS.set('sda_stats',st)}
 function vaultAdd(q){const v=LS.get('sda_vault',[]),x=v.find(a=>qid(a.q)===qid(q));if(x){x.wrong++;x.streak=0}else v.push({q:q,wrong:1,streak:0});LS.set('sda_vault',v)}
-function vaultOk(q){let v=LS.get('sda_vault',[]);const x=v.find(a=>qid(a.q)===qid(q));if(!x)return;x.streak++;if(x.streak>=2){v=v.filter(a=>a!==x);toast('🎉 Mastered – removed from vault')}LS.set('sda_vault',v)}
+function vaultOk(q){let v=LS.get('sda_vault',[]);const x=v.find(a=>qid(a.q)===qid(q));if(!x)return;x.streak++;if(x.streak>=2){v=v.filter(a=>a!==x);toast('Mastered - removed from vault')}LS.set('sda_vault',v)}
 function renderVault(){const v=LS.get('sda_vault',[]);
-$('p-vault').innerHTML=`<div class="card"><h3>🔴 ತಪ್ಪು ಪ್ರಶ್ನೆಗಳ ಖಜಾನೆ (${v.length})</h3><p class="mut" style="margin-bottom:10px">2 ಬಾರಿ ಸತತ ಸರಿ ಉತ್ತರಿಸಿದರೆ ಪ್ರಶ್ನೆ ಹೊರಗೆ ಹೋಗುತ್ತದೆ.</p><div class="row" style="margin-bottom:10px"><button class="btn gold" onclick="startQuiz('vault')">▶ Drill</button></div>${v.map(x=>`<div class="line" style="display:block"><div>${esc(x.q.question)}</div><div class="mut">✅ ${esc(x.q.correct)} — ${esc(x.q['option'+x.q.correct])} • Wrong ${x.wrong}× • Streak ${x.streak}/2</div></div>`).join('')||'<span class="mut">Vault empty 🎉</span>'}</div>`}
+$('p-vault').innerHTML=`<div class="card"><h3>&#128308; Mistake Vault (${v.length})</h3><p class="mut" style="margin-bottom:10px">A question leaves the vault after 2 correct answers in a row.</p><div class="row" style="margin-bottom:10px"><button class="btn gold" onclick="startQuiz('vault')">Drill</button></div>${v.map(x=>`<div class="line" style="display:block"><div>${esc(x.q.question)}</div><div class="mut">&#9989; ${esc(x.q.correct)} - ${esc(x.q['option'+x.q.correct])} | Wrong ${x.wrong}x | Streak ${x.streak}/2</div></div>`).join('')||'<span class="mut">Vault empty</span>'}</div>`}
 function renderStats(){const st=LS.get('sda_stats',{}),ss=LS.get('sda_sessions',[]);
-$('p-stats').innerHTML=`<div class="card"><h3>📊 Topic accuracy</h3>${TOPICS.map(t=>{const s=st[t.k]||{c:0,t:0},p=s.t?Math.round(s.c/s.t*100):0;return `<div class="line"><span style="width:170px">${t.l}</span><div class="bar"><i style="width:${p}%;background:${t.c}"></i></div><b>${p}%</b><span class="mut">${s.c}/${s.t}</span></div>`}).join('')}<p class="mut" style="margin-top:8px">Target: 70/200 aggregate to qualify — aim far higher.</p></div>
-<div class="card"><h3>📈 Recent sessions</h3>${ss.slice(0,10).map(s=>`<div class="line"><span>${new Date(s.d).toLocaleDateString('en-IN')} • ${esc(s.m)}</span><span style="margin-left:auto">Net <b>${s.net.toFixed(2)}</b> • ${s.acc}%</span></div>`).join('')||'<span class="mut">No sessions yet</span>'}</div><button class="btn red" onclick="resetAll()">🗑 Reset SDA progress</button>`}
-function resetAll(){if(!confirm('Reset all SDA progress (stats, vault, sessions)?'))return;['sda_stats','sda_vault','sda_sessions'].forEach(k=>localStorage.removeItem(k));renderStats()}
+$('p-stats').innerHTML=`<div class="card"><h3>&#128202; Topic accuracy</h3>${TOPICS.map(t=>{const s=st[t.k]||{c:0,t:0},p=s.t?Math.round(s.c/s.t*100):0;return `<div class="line"><span style="width:190px">${t.l}</span><div class="bar"><i style="width:${p}%;background:${t.c}"></i></div><b>${p}%</b><span class="mut">${s.c}/${s.t}</span></div>`}).join('')}<p class="mut" style="margin-top:8px">Target: 70/200 aggregate to qualify - aim far higher.</p></div>
+<div class="card"><h3>&#128200; Recent sessions</h3>${ss.slice(0,10).map(s=>`<div class="line"><span>${new Date(s.d).toLocaleDateString('en-IN')} - ${esc(s.m)}</span><span style="margin-left:auto">Net <b>${s.net.toFixed(2)}</b> - ${s.acc}%</span></div>`).join('')||'<span class="mut">No sessions yet</span>'}</div><button class="btn red" onclick="resetAll()">Reset SDA progress</button>`}
+function resetAll(){if(!confirm('Reset all SDA progress (stats, vault, sessions, plan, cards)?'))return;['sda_stats','sda_vault','sda_sessions','sda_plan','sda_cards','sda_err'].forEach(k=>localStorage.removeItem(k));go('stats')}
 function doImport(){let a;try{a=JSON.parse($('imp').value)}catch(e){return toast('Invalid JSON')}
 if(!Array.isArray(a))return toast('JSON array expected');const cur=LS.get('sda_custom',[]),seen=new Set(allQs().map(q=>q.question));let n=0;
 a.forEach(q=>{if(q&&q.question&&q.optionA&&q.optionB&&q.optionC&&q.optionD&&/^[ABCD]$/.test(q.correct)&&!seen.has(q.question)){seen.add(q.question);cur.push({...q,topic:q.topic||'polity',id:'C'+Date.now()+'_'+n});n++}});
 LS.set('sda_custom',cur);$('imp').value='';toast(n+' questions imported')}
-document.addEventListener('keydown',e=>{if(!$('p-quiz').classList.contains('on')||Z.fin||!Z.qs.length||e.target.tagName==='TEXTAREA')return;const k=e.key.toUpperCase();
+document.addEventListener('keydown',e=>{if(!$('p-quiz').classList.contains('on')||Z.fin||!Z.qs.length||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;const k=e.key.toUpperCase();
 if(k.length===1&&'ABCD'.includes(k))pick(k);else if(e.key===' '){e.preventDefault();skip()}else if(k==='E')elim();else if(e.key==='ArrowRight'&&Z.done)next()});
-$('tabs').innerHTML=[['home','🏠 Home'],['vault','🔴 Mistake Vault'],['stats','📊 Stats'],['syllabus','📋 Syllabus'],['import','📥 Import']].map(a=>`<button data-p="${a[0]}" onclick="go('${a[0]}')">${a[1]}</button>`).join('');
 function cd(){$('days').textContent=Math.max(0,Math.ceil((EXAM-new Date())/864e5))}
-cd();setInterval(cd,60000);go('home');
+SDA.addPage('home','&#127968; Home',0,renderHome);SDA.addPage('vault','&#128308; Mistake Vault',60,renderVault);SDA.addPage('stats','&#128202; Stats',70,renderStats);SDA.addPage('syllabus','&#128203; Syllabus',80);SDA.addPage('import','&#128229; Import',90);
+Object.assign(SDA,{LS,esc,shuf,toast,TOPICS,allQs,go,runQuiz,startQuiz,vaultAdd,vaultOk,stat,saveSession,tp,EXAM,$});
+function init(){SDA.pages.sort((a,b)=>a.order-b.order);
+SDA.pages.forEach(p=>{if(!$('p-'+p.id)){const d=document.createElement('div');d.className='page';d.id='p-'+p.id;$('pages').appendChild(d)}});
+$('tabs').innerHTML=SDA.pages.map(p=>`<button data-p="${p.id}" onclick="go('${p.id}')">${p.label}</button>`).join('');
+cd();setInterval(cd,60000);go('home')}
+const loadJs=src=>new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=s.onerror=()=>r();document.head.appendChild(s)});
+(window.SDA_SCRIPTS||[]).reduce((p,s)=>p.then(()=>loadJs(s)),Promise.resolve()).then(init);
 </script></body></html>
