@@ -1,0 +1,6 @@
+window.SDA_NOTES=window.SDA_NOTES||[];
+window.SDA_NOTES.push(
+{topic:'english',title:'English grammar quick rules',points:['a/an depends on SOUND: an honest man, a university.','Each / every / neither / either + singular verb; "one of the" + plural noun + singular verb.','Direct to Indirect: present to past, will to would, this to that, here to there. Passive: object + be + V3 + by subject.','Prepositions: good at, afraid of, interested in, differ from, depend on.']},
+{topic:'computer',title:'Computer - shortcuts & basics',points:['Ctrl+C copy, V paste, X cut, Z undo, Y redo, A select all, B bold, I italic, U underline, S save, P print, F find.','Excel: formula starts with "="; SUM, AVERAGE, COUNT, MAX, MIN, IF, VLOOKUP.','Generations: 1 vacuum tube, 2 transistor, 3 IC, 4 microprocessor, 5 AI. 1 byte = 8 bits; 1 KB = 1024 bytes.','Cyber: phishing, malware, ransomware; firewall protects a network. Karnataka e-gov: Bhoomi, Nadakacheri, Seva Sindhu. Digital India: 1 July 2015.']},
+{topic:'kannada',title:'ಕನ್ನಡ ವ್ಯಾಕರಣ ಸೂತ್ರಗಳು',points:['ವರ್ಣಮಾಲೆ: 13 ಸ್ವರ + 34 ವ್ಯಂಜನ + 2 ಯೋಗವಾಹ = 49.','ಸಂಧಿ: ಕನ್ನಡ – ಲೋಪ, ಆಗಮ, ಆದೇಶ; ಸಂಸ್ಕೃತ – ಸವರ್ಣದೀರ್ಘ, ಗುಣ, ವೃದ್ಧಿ, ಯಣ್.','ಸಮಾಸ: ತತ್ಪುರುಷ, ಕರ್ಮಧಾರೆಯ, ದ್ವಿಗು, ಬಹುವ್ರೀಹಿ, ಅಂಶಿ, ದ್ವಂದ್ವ, ಗಮಕ, ಕ್ರಿಯಾ.','ವಿಭಕ್ತಿ ಪ್ರತ್ಯಯ: ಪ್ರಥಮಾ-ಉ, ದ್ವಿತೀಯಾ-ಅನ್ನು, ತೃತೀಯಾ-ಇಂದ, ಚತುರ್ಥೀ-ಗೆ/ಕ್ಕೆ, ಪಂಚಮೀ-ದೆಸೆಯಿಂದ, ಷಷ್ಠೀ-ಅ, ಸಪ್ತಮೀ-ಅಲ್ಲಿ.']}
+);
